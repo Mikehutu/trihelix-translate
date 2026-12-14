@@ -1,0 +1,35 @@
+/* Minimal, scoped host-page styles for inline bilingual translation blocks only. */
+
+.trihelix-bilingual-block {
+  display: block;
+  margin-top: 0.35em;
+  margin-bottom: 0.45em;
+  padding: 0.35em 0.65em;
+  border-left: 3px solid #0ea5e9;
+  border-radius: 0 6px 6px 0;
+  background: rgba(14, 165, 233, 0.08);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.96em;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.trihelix-bilingual-block[data-state="loading"] {
+  opacity: 0.72;
+  font-style: italic;
+}
+
+.trihelix-bilingual-block[data-state="error"] {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.09);
+  font-size: 0.85em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .trihelix-bilingual-block {
+    border-left-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+  }
+}

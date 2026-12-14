@@ -1,0 +1,15 @@
+recipe.conf
+*.local.conf
+.serve.log
+.serve.err.log
+.serve.pid
+bin/
+lib/
+licenses/
+kernels/
+models/
+*.xdna
+*.gguf
+*.part
+*.zip
+*.tar.gz

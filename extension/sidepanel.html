@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriHelix Translate — Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="22" height="22">
+      <span class="brand-name">TriHelix Translate</span>
+    </div>
+    <span id="npuPill" class="pill pill-checking">Checking…</span>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="TriHelix Translate sections">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="translate">Translate</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="glossary">Glossary</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="settings">Settings</button>
+  </nav>
+
+  <!-- TAB 1: TRANSLATE -->
+  <section id="tab-translate" class="panel active" role="tabpanel">
+    <div class="controls-grid">
+      <label class="field">
+        <span>Target Language</span>
+        <select id="spLang"></select>
+      </label>
+      <label class="field">
+        <span>Mode / Prompt</span>
+        <select id="spMode"></select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Source Text</span>
+      <textarea id="spInput" rows="6" placeholder="Paste or type text to translate offline… (Ctrl+Enter to translate)"></textarea>
+    </label>
+
+    <div class="action-bar">
+      <button id="btnTranslate" type="button" class="btn btn-primary">Translate</button>
+      <button id="btnStop" type="button" class="btn btn-danger" hidden>Stop</button>
+      <button id="btnClear" type="button" class="btn">Clear</button>
+      <button id="btnCopy" type="button" class="btn">Copy Output</button>
+    </div>
+
+    <div class="output-card">
+      <div class="output-head">
+        <span>Translation</span>
+        <span id="spTelemetry" class="meta">Ready · Local NPU</span>
+      </div>
+      <div id="spOutput" class="output-body" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: GLOSSARY (TERMINOLOGY INTERVENTION) -->
+  <section id="tab-glossary" class="panel" role="tabpanel" hidden>
+    <p class="hint">
+      Hy-MT3 natively supports terminology intervention. Add domain terms below — matching pairs are automatically injected into your translation prompts.
+    </p>
+    <form id="glossaryForm" class="glossary-form">
+      <input id="glSource" type="text" placeholder="Source term (e.g. Neural Processing Unit)" required>
+      <input id="glTarget" type="text" placeholder="Target term (e.g. neuroverkkosuoritin)" required>
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+    <ul id="glossaryList" class="glossary-list"></ul>
+  </section>
+
+  <!-- TAB 3: SETTINGS (100% MODIFIABLE) -->
+  <section id="tab-settings" class="panel" role="tabpanel" hidden>
+    <form id="settingsForm" class="settings-form">
+      <label class="field">
+        <span>OpenAI-Compatible Endpoint URL</span>
+        <input id="setEndpoint" type="url" placeholder="http://127.0.0.1:8082/v1" required>
+      </label>
+
+      <div class="controls-grid">
+        <label class="field">
+          <span>Model ID</span>
+          <input id="setModel" type="text" placeholder="hy-mt3-1.8b" list="modelSuggestions">
+          <datalist id="modelSuggestions"></datalist>
+        </label>
+        <label class="field">
+          <span>API Key (optional)</span>
+          <input id="setApiKey" type="password" placeholder="Leave blank for local">
+        </label>
+      </div>
+
+      <div class="controls-grid">
+        <label class="field">
+          <span>Temperature</span>
+          <input id="setTemp" type="number" min="0" max="1.5" step="0.05">
+        </label>
+        <label class="field">
+          <span>Max Tokens</span>
+          <input id="setMaxTokens" type="number" min="32" max="8192" step="32">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Default Page Display Mode</span>
+        <select id="setPageMode">
+          <option value="bilingual">Bilingual (inline below original)</option>
+          <option value="replace">Replace original text</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Custom Prompt Template (used when Mode = Custom Prompt)</span>
+        <textarea id="setCustomPrompt" rows="4" placeholder="Use {target_lang} and {text} placeholders"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Optional System Prompt</span>
+        <textarea id="setSystemPrompt" rows="2" placeholder="Leave empty for standard Hy-MT3 prompts"></textarea>
+      </label>
+
+      <label class="toggle-row">
+        <input id="setShowPill" type="checkbox">
+        <span>Show floating Translate button on text selection</span>
+      </label>
+
+      <div class="action-bar">
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+        <button id="btnTestConn" type="button" class="btn">Test Connection</button>
+        <button id="btnResetDefaults" type="button" class="btn">Reset Defaults</button>
+      </div>
+      <div id="settingsStatus" class="meta" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

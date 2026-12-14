@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriHelix Translate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="24" height="24">
+      <div>
+        <h1>TriHelix Translate</h1>
+        <p class="subtitle">100% Local · Open Source</p>
+      </div>
+    </div>
+    <span id="statusBadge" class="badge badge-checking">Checking…</span>
+  </header>
+
+  <main class="main">
+    <label class="field">
+      <span>Target Language</span>
+      <select id="targetLang"></select>
+    </label>
+
+    <div class="row-actions">
+      <button id="btnBilingual" type="button" class="btn btn-primary">Translate Page (Bilingual)</button>
+      <button id="btnReplace" type="button" class="btn">Replace Page</button>
+    </div>
+
+    <div class="row-actions">
+      <button id="btnRestore" type="button" class="btn">Restore Original</button>
+      <button id="btnSidePanel" type="button" class="btn">Open Side Panel</button>
+    </div>
+
+    <label class="toggle-row">
+      <input id="chkPill" type="checkbox">
+      <span>Show floating button on text selection</span>
+    </label>
+  </main>
+
+  <footer class="footer">
+    <span id="endpointMeta">http://127.0.0.1:8082/v1</span>
+    <span class="shortcut">Alt+T</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

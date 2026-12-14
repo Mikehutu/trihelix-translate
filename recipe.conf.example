@@ -1,0 +1,16 @@
+# Optional local overrides for TriHelix Translate (`Hy-MT3-1.8B` local server)
+# Copy to `recipe.conf` only if you want persistent custom paths.
+
+HOST=127.0.0.1
+PORT=8082
+BACKEND=auto
+
+# 1 = NPU B16 prefill (~92-99 tok/s) + Zen 5 AVX-512 decode (~26-33 tok/s, 0% GPU)
+# 0 = Pure XDNA 2 NPU decode (~15.7 tok/s, lowest CPU & power, 0% GPU)
+FAST_DECODE=1
+
+# Optional custom paths:
+# TRIHELIX_BIN=/path/to/trihelix
+# ZIG_XDNA_UNIV_B4_DIR=/path/to/build-univ-b4
+# ZIG_XDNA_UNIV_B16_DIR=/path/to/build-univ-b16
+# HYMT_MODEL=/path/to/Hy-MT3-1.8B-v2.xdna
