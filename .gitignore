@@ -15,3 +15,5 @@ models/
 *.zip
 *.tar.gz
 native-host/com.trihelix.translate.json
+__pycache__/
+*.pyc
