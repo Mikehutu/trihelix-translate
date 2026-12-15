@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Start the local Hy-MT3-1.8B XDNA 2 NPU translation server (TriHelix v1.0.2 · port 8082).
+# Start the local Hy-MT3-1.8B XDNA 2 NPU translation server (TriHelix v1.0.3 · port 8082).
 # Supports native Linux x86_64 (`trihelix` + `libhrx.so`) and WSL2 (`trihelix.exe` + `hrx.dll`).
-# Zero-config: auto-downloads TriHelix v1.0.2 + kernels and Hy-MT3-1.8B-v2.xdna (1.45 GB) on first run.
+# Zero-config: auto-downloads TriHelix v1.0.3 + kernels and Hy-MT3-1.8B-v2.xdna (1.45 GB) on first run.
 # Usage: ./start.sh [--fg] | PORT=8082 FAST_DECODE=1 ./start.sh
 set -euo pipefail
 
@@ -55,7 +55,7 @@ fi
 
 HOST="${HOST:-127.0.0.1}"
 PORT="${PORT:-8082}"
-TRIHELIX_VERSION="${TRIHELIX_VERSION:-v1.0.2}"
+TRIHELIX_VERSION="${TRIHELIX_VERSION:-v1.0.3}"
 MODEL_DIR="${MODEL_DIR:-${REPO_ROOT}/models/hy-mt3-1.8b}"
 HF_XDNA_REPO="${HF_XDNA_REPO:-hutubros-lab/Hy-MT3-1.8B-XDNA2}"
 HF_XDNA_FILE="${HF_XDNA_FILE:-Hy-MT3-1.8B-v2.xdna}"
@@ -103,7 +103,7 @@ to_unix() {
     fi
 }
 
-# 1. Locate or auto-download TriHelix v1.0.2 runtime bundle
+# 1. Locate or auto-download TriHelix v1.0.3 runtime bundle
 if [[ "$IS_WSL" == "1" ]]; then
     if [[ -z "${TRIHELIX_BIN:-}" ]]; then
         for cand in "${REPO_ROOT}/bin/trihelix.exe" "${TRIHELIX_HOME:-}/bin/trihelix.exe"; do
@@ -142,7 +142,7 @@ else
 fi
 
 if [[ -z "${TRIHELIX_BIN:-}" ]]; then
-    echo "ERROR: TriHelix binary (v1.0.2+) not found. Set TRIHELIX_BIN or AUTO_DOWNLOAD=1." >&2
+    echo "ERROR: TriHelix binary (v1.0.3+) not found. Set TRIHELIX_BIN or AUTO_DOWNLOAD=1." >&2
     exit 1
 fi
 EXE_UNIX="$(to_unix "$TRIHELIX_BIN")"
@@ -213,7 +213,7 @@ if [[ ! -f "$MODEL_UNIX" ]]; then
 fi
 MODEL_ARG="$(to_win "$MODEL_UNIX")"
 
-export WSLENV="HRX_DLL:ZIG_XDNA_CTX:ZIG_XDNA_THREADS:ZIG_XDNA_UNIV_B16_DIR:ZIG_XDNA_HYMT_FAST_DECODE${WSLENV:+:$WSLENV}"
+export WSLENV="TRIHELIX_KV_QUANT:TRIHELIX_SPIN_ITERS:HRX_DLL:ZIG_XDNA_CTX:ZIG_XDNA_THREADS:ZIG_XDNA_UNIV_B16_DIR:ZIG_XDNA_HYMT_FAST_DECODE${WSLENV:+:$WSLENV}"
 
 if [[ "$FG_MODE" == "1" ]]; then
     exec "$EXE_UNIX" serve-hymt "$NPU_ARG" "$MODEL_ARG" "$PORT" "$HOST" < /dev/null

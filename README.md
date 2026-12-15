@@ -27,7 +27,7 @@ No cloud API keys. No telemetry. No build step. Every file in [`extension/`](ext
    ./start.sh           # Native Linux x86_64 or WSL2
    ```
 2. On the first run, the script automatically downloads:
-   - [**TriHelix `v1.0.2`**](https://github.com/Mikehutu/trihelix/releases/tag/v1.0.2) (`trihelix-win-x64.zip` or `trihelix-linux-x64.tar.gz`) with the compiled XDNA 2 kernels.
+   - [**TriHelix `v1.0.3`**](https://github.com/Mikehutu/trihelix/releases/tag/v1.0.3) (`trihelix-win-x64.zip` or `trihelix-linux-x64.tar.gz`) with the compiled XDNA 2 kernels.
    - Pre-quantized [`Hy-MT3-1.8B-v2.xdna`](https://huggingface.co/hutubros-lab/Hy-MT3-1.8B-XDNA2) (`1.45 GB`, Apache-2.0) — zero forging wait.
 3. After the first download, the server boots in **`0.55 s`** and listens on `http://127.0.0.1:8082/v1`. Copy `recipe.conf.example` to `recipe.conf` only if you want custom paths or ports.
 
