@@ -2,14 +2,16 @@
   "manifest_version": 3,
   "name": "TriHelix Translate — Local NPU Translator",
   "short_name": "TriHelix Translate",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "100% offline, open-source webpage, selection, and side-panel translator powered by AMD XDNA 2 NPU (TriHelix + Hy-MT3-1.8B) or any local OpenAI endpoint.",
   "permissions": [
     "storage",
     "contextMenus",
     "sidePanel",
     "activeTab",
-    "scripting"
+    "scripting",
+    "nativeMessaging",
+    "alarms"
   ],
   "host_permissions": [
     "http://127.0.0.1/*",

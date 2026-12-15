@@ -92,6 +92,8 @@ export const DEFAULT_SETTINGS = {
   systemPrompt: "",
   pageDisplayMode: "bilingual", // "bilingual" | "replace"
   showSelectionPill: true,
+  autoWake: true,
+  idleSleepMinutes: 5, // 0 = never auto-sleep; 2 / 5 / 15 = unload model after idle
   temperature: 0.0,
   maxTokens: 1024,
   glossary: [
@@ -119,6 +121,24 @@ export function healthUrlFromEndpoint(endpointUrl) {
   const base = normalizeBaseUrl(endpointUrl);
   if (base.endsWith("/v1")) return `${base.slice(0, -3)}/health`;
   return `${base}/health`;
+}
+
+/**
+ * Returns true when the configured endpoint points to the default managed local
+ * TriHelix Translate server (`127.0.0.1:8082` or `localhost:8082`).
+ * External/custom servers (e.g. Qwen4 on :8080 or remote LAN) are never auto-stopped.
+ * @param {string} endpointUrl
+ * @returns {boolean}
+ */
+export function isManagedLocalEndpoint(endpointUrl) {
+  try {
+    const u = new URL(normalizeBaseUrl(endpointUrl));
+    const isLocal = u.hostname === "127.0.0.1" || u.hostname === "localhost";
+    const port = u.port || (u.protocol === "https:" ? "443" : "80");
+    return isLocal && port === "8082";
+  } catch {
+    return false;
+  }
 }
 
 /**

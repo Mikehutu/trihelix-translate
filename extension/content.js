@@ -362,7 +362,10 @@
 
     port.onMessage.addListener((msg) => {
       if (msg.reqId !== myReqId) return;
-      if (msg.type === "DELTA") {
+      if (msg.type === "STATUS") {
+        popBodyEl.textContent = msg.status || "Waking local NPU…";
+        popMetaEl.textContent = msg.status || "Waking…";
+      } else if (msg.type === "DELTA") {
         if (firstChunk) {
           popBodyEl.textContent = "";
           firstChunk = false;

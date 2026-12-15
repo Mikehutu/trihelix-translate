@@ -12,7 +12,8 @@ No cloud API keys. No telemetry. No build step. Every file in [`extension/`](ext
 - **Full-Page Bilingual & Replace Translation (`Alt+T`):** Translates visible paragraphs first as you scroll (`IntersectionObserver`), skips `<code>`, `<pre>`, `<script>`, and inputs, and restores the original page in one click.
 - **Side Panel Translator (`Alt+Shift+T`):** Paste or type text in **50+ languages** with live streaming, TTFT / tok/s telemetry, and mode presets (*Standard*, *Technical Docs*, *Concise*, *Formal*, *Custom*).
 - **Custom Glossary (Terminology Intervention):** Add domain term pairs (for example, `Neural Processing Unit → neuroverkkosuoritin`). Matching pairs are injected automatically using Hy-MT3's native terminology intervention format.
-- **100% Modifiable Backend:** Defaults to local TriHelix (`http://127.0.0.1:8082/v1`, `hy-mt3-1.8b`) with a live **`XDNA 2 NPU · 0% GPU`** badge, and works with any OpenAI-compatible server (`Qwen4-35B-A3B`, Ollama, llama.cpp, vLLM).
+- **On-Demand `0.55 s` Wake & Idle Auto-Sleep (Zero Idle Footprint):** Because `Hy-MT3-1.8B` cold-boots on the XDNA 2 NPU in `0.55 s`, you do not need to keep `1.45 GB` RAM or an NPU context parked 24/7. Register the included Native Messaging helper once to get a **Start / Stop** button right in the Brave/Chrome popup, automatic `0.55 s` wake when you translate, and automatic unload after `2 / 5 / 15` minutes idle.
+- **100% Modifiable Backend:** Defaults to local TriHelix (`http://127.0.0.1:8082/v1`, `hy-mt3-1.8b`) with a live **`XDNA 2 NPU · 0% GPU`** badge. In **Side Panel → Settings**, you can point **API Base URL** and **Model ID** to any other OpenAI-compatible server (for example, your local `Qwen4-35B-A3B` on `:8080`, `MedGemma 2`, Ollama, llama.cpp, or vLLM) — external servers are never auto-stopped.
 
 ---
 
@@ -37,7 +38,17 @@ No cloud API keys. No telemetry. No build step. Every file in [`extension/`](ext
 3. Click **Load unpacked** and select the `extension/` folder inside this repository.
 4. Click the **TriHelix Translate** toolbar icon — the badge turns green (**`XDNA 2 NPU · 0% GPU`**).
 
-### 3. Translate Anything Offline
+### 3. Enable Popup Start/Stop + `0.55 s` Auto-Wake & Auto-Sleep *(Recommended)*
+
+1. Run the one-time Native Messaging registration script (no admin rights required; auto-detects your extension ID from Brave, Chrome, or Edge):
+   ```powershell
+   .\native-host\install-host.ps1    # Windows 11 (Brave / Chrome / Edge)
+   ./native-host/install-host.sh     # Native Linux (Brave / Chrome / Chromium)
+   ```
+2. Click the reload icon on `brave://extensions` (or `chrome://extensions`).
+3. Open the toolbar popup: you can now click **Start** / **Stop** directly, or leave the server **Asleep (`0 MB` RAM, `0` NPU contexts)** — translating any text wakes `Hy-MT3-1.8B` in `~0.55 s` and unloads it again after your chosen idle timer (`5 min` default).
+
+### 4. Translate Anything Offline
 
 - Highlight text on any page → click **Translate**.
 - Press **`Alt+T`** to toggle full-page bilingual translation.

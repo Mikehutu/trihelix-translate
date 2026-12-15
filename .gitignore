@@ -3,6 +3,7 @@ recipe.conf
 .serve.log
 .serve.err.log
 .serve.pid
+.serve.launch.cmd
 bin/
 lib/
 licenses/
@@ -13,3 +14,4 @@ models/
 *.part
 *.zip
 *.tar.gz
+native-host/com.trihelix.translate.json

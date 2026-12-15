@@ -12,6 +12,7 @@ import {
   PROMPT_MODES,
   normalizeBaseUrl,
   healthUrlFromEndpoint,
+  isManagedLocalEndpoint,
   buildTranslationMessages
 } from "../extension/shared/config.js";
 import {
@@ -38,6 +39,8 @@ await test("manifest.json is valid MV3 with local-only host_permissions and exis
   assert.ok(m.host_permissions.includes("http://127.0.0.1/*"));
   assert.ok(m.host_permissions.includes("http://localhost/*"));
   assert.equal(m.host_permissions.length, 2, "Must not request broad cloud host_permissions");
+  assert.ok(m.permissions.includes("nativeMessaging"), "Needs nativeMessaging for popup Start/Stop");
+  assert.ok(m.permissions.includes("alarms"), "Needs alarms for MV3 idle auto-sleep");
   for (const rel of Object.values(m.icons)) {
     const full = path.join(extDir, rel);
     assert.ok(fs.existsSync(full), `Missing icon: ${rel}`);
@@ -62,10 +65,14 @@ await test("Zero dangerous DOM sinks (innerHTML / outerHTML / eval / document.wr
   }
 });
 
-await test("URL normalization and /health derivation", async () => {
+await test("URL normalization, /health derivation, and managed-local endpoint guard", async () => {
   assert.equal(normalizeBaseUrl("http://127.0.0.1:8082/v1/"), "http://127.0.0.1:8082/v1");
   assert.equal(healthUrlFromEndpoint("http://127.0.0.1:8082/v1"), "http://127.0.0.1:8082/health");
   assert.equal(healthUrlFromEndpoint("http://localhost:8082/v1/"), "http://localhost:8082/health");
+  assert.equal(isManagedLocalEndpoint("http://127.0.0.1:8082/v1"), true);
+  assert.equal(isManagedLocalEndpoint("http://localhost:8082/v1"), true);
+  assert.equal(isManagedLocalEndpoint("http://127.0.0.1:8080/v1"), false, "Must never auto-stop Qwen4 on :8080");
+  assert.equal(isManagedLocalEndpoint("http://192.168.1.231:8888/v1"), false, "Must never auto-stop remote LAN server");
 });
 
 await test("buildTranslationMessages builds official Hy-MT3 prompt + selective glossary injection", async () => {

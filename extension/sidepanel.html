@@ -123,6 +123,22 @@
         <span>Show floating Translate button on text selection</span>
       </label>
 
+      <div class="controls-grid">
+        <label class="toggle-row">
+          <input id="setAutoWake" type="checkbox">
+          <span>Auto-wake NPU on translate (0.55s)</span>
+        </label>
+        <label class="field">
+          <span>Idle Auto-Sleep (local :8082)</span>
+          <select id="setIdleSleep">
+            <option value="0">Never (keep loaded)</option>
+            <option value="2">After 2 minutes idle</option>
+            <option value="5">After 5 minutes idle</option>
+            <option value="15">After 15 minutes idle</option>
+          </select>
+        </label>
+      </div>
+
       <div class="action-bar">
         <button type="submit" class="btn btn-primary">Save Settings</button>
         <button id="btnTestConn" type="button" class="btn">Test Connection</button>

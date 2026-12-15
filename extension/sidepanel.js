@@ -33,6 +33,8 @@ const setPageMode = document.getElementById("setPageMode");
 const setCustomPrompt = document.getElementById("setCustomPrompt");
 const setSystemPrompt = document.getElementById("setSystemPrompt");
 const setShowPill = document.getElementById("setShowPill");
+const setAutoWake = document.getElementById("setAutoWake");
+const setIdleSleep = document.getElementById("setIdleSleep");
 const settingsStatus = document.getElementById("settingsStatus");
 
 let currentSettings = { ...DEFAULT_SETTINGS };
@@ -133,6 +135,8 @@ function hydrateUi(settings) {
   setCustomPrompt.value = settings.customPrompt || DEFAULT_SETTINGS.customPrompt;
   setSystemPrompt.value = settings.systemPrompt || "";
   setShowPill.checked = settings.showSelectionPill !== false;
+  setAutoWake.checked = settings.autoWake !== false;
+  setIdleSleep.value = String(settings.idleSleepMinutes ?? 5);
   renderGlossary();
 }
 
@@ -191,7 +195,9 @@ function startTranslation() {
 
   port.onMessage.addListener((msg) => {
     if (msg.reqId !== reqId) return;
-    if (msg.type === "DELTA") {
+    if (msg.type === "STATUS") {
+      spTelemetry.textContent = msg.status || "Waking local NPU…";
+    } else if (msg.type === "DELTA") {
       spOutput.textContent = msg.fullText;
     } else if (msg.type === "DONE") {
       spOutput.textContent = msg.text;
@@ -284,7 +290,9 @@ settingsForm.addEventListener("submit", async (e) => {
     pageDisplayMode: setPageMode.value,
     customPrompt: setCustomPrompt.value,
     systemPrompt: setSystemPrompt.value,
-    showSelectionPill: setShowPill.checked
+    showSelectionPill: setShowPill.checked,
+    autoWake: setAutoWake.checked,
+    idleSleepMinutes: parseInt(setIdleSleep.value, 10) || 0
   });
   settingsStatus.textContent = "Saved!";
   updateHealthBadge(currentSettings.endpointUrl, currentSettings.apiKey);

@@ -20,6 +20,31 @@
   </header>
 
   <main class="main">
+    <section id="powerCard" class="power-card" aria-label="Local NPU server power">
+      <div class="power-top">
+        <div>
+          <div id="powerTitle" class="power-title">Local NPU Server</div>
+          <div id="powerHint" class="power-hint">Checking native controller…</div>
+        </div>
+        <button id="btnPower" type="button" class="btn btn-power" disabled>Start</button>
+      </div>
+      <div id="powerOptions" class="power-options" hidden>
+        <label class="inline-opt">
+          <input id="chkAutoWake" type="checkbox">
+          <span>Auto-wake (0.55s)</span>
+        </label>
+        <label class="inline-opt">
+          <span>Auto-sleep</span>
+          <select id="selIdleSleep" class="select-sm">
+            <option value="0">Off</option>
+            <option value="2">2 min</option>
+            <option value="5">5 min</option>
+            <option value="15">15 min</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
     <label class="field">
       <span>Target Language</span>
       <select id="targetLang"></select>

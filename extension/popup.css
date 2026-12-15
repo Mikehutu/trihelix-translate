@@ -92,6 +92,73 @@ body {
 .badge-checking { background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
 .badge-online { background: var(--ok-bg); color: var(--ok-fg); }
 .badge-offline { background: var(--err-bg); color: var(--err-fg); }
+.badge-asleep { background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+
+.power-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.power-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.power-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.power-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.btn-power {
+  min-width: 72px;
+  padding: 6px 10px;
+}
+
+.btn-power:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-stop {
+  background: var(--err-bg);
+  color: var(--err-fg);
+  border-color: var(--err-fg);
+}
+
+.power-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.inline-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.select-sm {
+  padding: 2px 5px;
+  font-size: 11px;
+  border-radius: 6px;
+}
 
 .main {
   display: flex;
