@@ -2,34 +2,34 @@
 
 .trihelix-bilingual-block {
   display: block;
-  margin-top: 0.35em;
-  margin-bottom: 0.45em;
-  padding: 0.35em 0.65em;
-  border-left: 3px solid #0ea5e9;
-  border-radius: 0 6px 6px 0;
-  background: rgba(14, 165, 233, 0.08);
+  margin-top: 0.4em;
+  margin-bottom: 0.55em;
+  padding: 0.45em 0.8em;
+  border-left: 2.5px solid #0b6e5c;
+  border-radius: 0 8px 8px 0;
+  background: rgba(11, 110, 92, 0.07);
   color: inherit;
   font-family: inherit;
   font-size: 0.96em;
-  line-height: 1.55;
+  line-height: 1.58;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .trihelix-bilingual-block[data-state="loading"] {
-  opacity: 0.72;
+  opacity: 0.7;
   font-style: italic;
 }
 
 .trihelix-bilingual-block[data-state="error"] {
-  border-left-color: #ef4444;
-  background: rgba(239, 68, 68, 0.09);
-  font-size: 0.85em;
+  border-left-color: #b42318;
+  background: rgba(180, 35, 24, 0.08);
+  font-size: 0.88em;
 }
 
 @media (prefers-color-scheme: dark) {
   .trihelix-bilingual-block {
-    border-left-color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
+    border-left-color: #2ec4a4;
+    background: rgba(46, 196, 164, 0.11);
   }
 }
