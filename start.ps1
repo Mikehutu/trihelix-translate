@@ -1,5 +1,5 @@
-﻿# Start the local Hy-MT3-1.8B XDNA 2 NPU translation server (TriHelix v1.0.3 · port 8082).
-# Zero-config: auto-downloads TriHelix v1.0.3 + kernels and Hy-MT3-1.8B-v2.xdna (1.45 GB) on first run.
+﻿# Start the local Hy-MT3-1.8B XDNA 2 NPU translation server (TriHelix v1.0.5 · port 8082).
+# Zero-config: auto-downloads TriHelix v1.0.5 + kernels and Hy-MT3-1.8B-v2.xdna (1.45 GB) on first run.
 # Usage: .\start.ps1 [-Foreground]
 
 param([switch]$Foreground)
@@ -37,7 +37,7 @@ function Get-Cfg($names, $default) {
 
 $HostAddr = Get-Cfg @("HOST") "127.0.0.1"
 $Port = Get-Cfg @("PORT") "8082"
-$TriHelixVersion = Get-Cfg @("TRIHELIX_VERSION") "v1.0.3"
+$TriHelixVersion = Get-Cfg @("TRIHELIX_VERSION") "v1.0.5"
 $ModelDir = Get-Cfg @("MODEL_DIR") (Join-Path $RepoRoot "models\hy-mt3-1.8b")
 $HfXdnaRepo = Get-Cfg @("HF_XDNA_REPO") "hutubros-lab/Hy-MT3-1.8B-XDNA2"
 $HfXdnaFile = Get-Cfg @("HF_XDNA_FILE") "Hy-MT3-1.8B-v2.xdna"
@@ -55,7 +55,7 @@ try {
     }
 } catch {}
 
-# 1. Locate or auto-download TriHelix v1.0.3 bundle
+# 1. Locate or auto-download TriHelix v1.0.5 bundle
 $Exe = Get-Cfg @("TRIHELIX_BIN") ""
 if (-not $Exe) {
     foreach ($cand in @(

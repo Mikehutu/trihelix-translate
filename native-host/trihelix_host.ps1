@@ -152,7 +152,7 @@ function Start-TriHelixServer($cfg) {
         return @{
             ok = $false
             running = $false
-            error = "trihelix.exe not found. Run .\start.ps1 once to auto-download TriHelix v1.0.3 and Hy-MT3-1.8B-v2.xdna."
+            error = "trihelix.exe not found. Run .\start.ps1 once to auto-download TriHelix v1.0.5 and Hy-MT3-1.8B-v2.xdna."
         }
     }
 
